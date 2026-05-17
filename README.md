@@ -1,0 +1,1 @@
+A "first commit" kozos munka, felhivtuk egymast es ugy dolgoztunk.
