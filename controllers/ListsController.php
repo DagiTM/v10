@@ -39,14 +39,12 @@ class ListsController
         if ($selectedClassId) {
             $classData = $classModel->find($selectedClassId);
 
-            
             $stmt = $this->pdo->prepare(
                 "SELECT s.* FROM students s WHERE s.class_id = :class_id ORDER BY s.name"
             );
             $stmt->execute(['class_id' => $selectedClassId]);
             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-            
             $stmt = $this->pdo->prepare(
                 "SELECT AVG(m.mark) as avg
                  FROM marks m
@@ -57,7 +55,6 @@ class ListsController
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             $classAvg = $row['avg'] ? round($row['avg'], 2) : null;
 
-            
             $stmt = $this->pdo->prepare(
                 "SELECT sub.name AS subject_name, AVG(m.mark) AS avg
                  FROM marks m
@@ -71,7 +68,6 @@ class ListsController
             $subjectAvgs = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
-        
         $studentDetail     = null;
         $studentAvg        = null;
         $studentSubjectAvg = [];
@@ -81,7 +77,6 @@ class ListsController
             $stmt->execute(['id' => $selectedStudent]);
             $studentDetail = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            
             $stmt = $this->pdo->prepare(
                 "SELECT AVG(mark) as avg FROM marks WHERE student_id = :id"
             );
@@ -89,7 +84,6 @@ class ListsController
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             $studentAvg = $row['avg'] ? round($row['avg'], 2) : null;
 
-            
             $stmt = $this->pdo->prepare(
                 "SELECT sub.name AS subject_name, AVG(m.mark) AS avg
                  FROM marks m

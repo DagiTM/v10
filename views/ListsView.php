@@ -18,7 +18,6 @@ class ListsView
     ): void {
         echo "<h1>Listák</h1>";
 
-        
         echo '<form method="get" action="index.php" style="display:inline-block;margin-right:20px;">';
         echo '<input type="hidden" name="view" value="lists">';
         echo '<label><strong>Tanév:</strong></label> ';
@@ -32,7 +31,6 @@ class ListsView
         echo '</select>';
         echo '</form>';
 
-        
         if ($selectedYear && !empty($classes)) {
             echo '<form method="get" action="index.php" style="display:inline-block;">';
             echo '<input type="hidden" name="view" value="lists">';
@@ -63,7 +61,6 @@ class ListsView
             return;
         }
 
-        
         $grade  = htmlspecialchars($classData['grade'],  ENT_QUOTES, 'UTF-8');
         $letter = htmlspecialchars($classData['letter'], ENT_QUOTES, 'UTF-8');
         $year   = htmlspecialchars($classData['year'],   ENT_QUOTES, 'UTF-8');
@@ -76,7 +73,6 @@ class ListsView
             echo "<p><em>Nincs elérhető jegy az osztályban.</em></p>";
         }
 
-        
         if (!empty($subjectAvgs)) {
             echo "<h3>Tantárgyankénti átlag az osztályban</h3>";
             echo '<table border="1" cellpadding="5">';
@@ -89,7 +85,6 @@ class ListsView
             echo '</table>';
         }
 
-        
         if (empty($students)) {
             echo '<p>Nincs tanuló ebben az osztályban.</p>';
             return;
@@ -110,7 +105,6 @@ class ListsView
         }
         echo '</table>';
 
-        
         if ($studentDetail) {
             $sname = htmlspecialchars($studentDetail['name'], ENT_QUOTES, 'UTF-8');
             echo "<hr><h2>{$sname} részletes adatai</h2>";

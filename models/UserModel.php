@@ -70,4 +70,23 @@ class UserModel
         $stmt = $this->pdo->prepare("UPDATE users SET password = :password WHERE id = :id");
         $stmt->execute(['password' => $hash, 'id' => $id]);
     }
+
+    public function getAll(): array
+    {
+        return $this->pdo
+            ->query("SELECT id, name, mail, privilege, verified FROM users ORDER BY id ASC")
+            ->fetchAll();
+    }
+
+    public function updatePrivilege(int $id, string $privilege): void
+    {
+        $stmt = $this->pdo->prepare("UPDATE users SET privilege = :privilege WHERE id = :id");
+        $stmt->execute(['privilege' => $privilege, 'id' => $id]);
+    }
+
+    public function delete(int $id): void
+    {
+        $stmt = $this->pdo->prepare("DELETE FROM users WHERE id = :id");
+        $stmt->execute(['id' => $id]);
+    }
 }

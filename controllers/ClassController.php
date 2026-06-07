@@ -1,6 +1,7 @@
 <?php
 require_once "models/ClassModel.php";
 require_once "views/ClassView.php";
+require_once "helpers/Auth.php";
 
 class ClassController
 {
@@ -13,8 +14,8 @@ class ClassController
 
     public function handleRequest(string $view)
     {
-        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            Auth::requireEdit();
 
             if (isset($_POST['add-class'])) {
                 $this->model->create($_POST['grade'], $_POST['letter'], $_POST['year']);
@@ -29,14 +30,13 @@ class ClassController
             }
         }
 
-        
         if (isset($_GET['delete'])) {
+            Auth::requireEdit();
             $this->model->delete($_GET['delete']);
             header("Location: index.php?view=classes");
             exit;
         }
 
-        
         switch ($view) {
 
             case 'classes':

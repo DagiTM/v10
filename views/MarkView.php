@@ -14,7 +14,6 @@ class MarkView
     ): void {
         echo "<h1>Osztályzatok</h1>";
 
-        
         echo '<form method="get" action="index.php" style="display:inline-block;margin-right:15px;">';
         echo '<input type="hidden" name="view" value="marks">';
         echo '<label><strong>Tanév:</strong></label> ';
@@ -27,7 +26,6 @@ class MarkView
         }
         echo '</select></form>';
 
-        
         if ($selectedYear && !empty($classes)) {
             echo '<form method="get" action="index.php" style="display:inline-block;margin-right:15px;">';
             echo '<input type="hidden" name="view" value="marks">';
@@ -44,7 +42,6 @@ class MarkView
             echo '</select></form>';
         }
 
-        
         if ($selectedClassId && !empty($students)) {
             echo '<h2>Tanulók</h2>';
             echo '<table border="1" cellpadding="5">';
@@ -74,7 +71,6 @@ class MarkView
             return;
         }
 
-        
         if ($selectedStudentId && $student) {
             $sname = htmlspecialchars($student['name'], ENT_QUOTES, 'UTF-8');
             $addUrl = "index.php?view=add-mark&year={$selectedYear}&class_id={$selectedClassId}&student_id={$selectedStudentId}";

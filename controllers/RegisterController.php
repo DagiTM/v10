@@ -40,8 +40,6 @@ class RegisterController
         }
     }
 
-
-
     private function handleRegister(): void
     {
         $error = null;
@@ -78,8 +76,6 @@ class RegisterController
         RegisterView::render($error);
     }
 
-
-
     private function handleVerify(): void
     {
         $token = $_GET['token'] ?? '';
@@ -91,8 +87,6 @@ class RegisterController
 
         RegisterView::renderVerifyOk();
     }
-
-
 
     private function handleLogin(): void
     {
@@ -119,16 +113,12 @@ class RegisterController
         LoginView::render($error);
     }
 
-
-
     private function handleLogout(): void
     {
         session_destroy();
         header("Location: index.php?view=home");
         exit;
     }
-
-
 
     private function handleProfile(): void
     {

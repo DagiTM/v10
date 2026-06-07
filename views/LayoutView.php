@@ -22,21 +22,32 @@ class LayoutView
 
     public static function menu()
     {
-        $leftLinks = '
-            <a href="index.php?view=home">Kezdőlap</a> |
-            <a href="index.php?view=subjects">Tantárgyak</a> |
-            <a href="index.php?view=classes">Osztályok</a> |
-            <a href="index.php?view=students">Tanulók</a> |
-            <a href="index.php?view=marks">Osztályzatok</a> |
-            <a href="index.php?view=lists">Listák</a> |
-            <a href="index.php?view=maintenance">Karbantartás</a>
-        ';
+        $privilege = $_SESSION['user_privilege'] ?? null;
+        $loggedIn  = isset($_SESSION['user_id']);
 
-        if (isset($_SESSION['user_name'])) {
+        $leftLinks = '<a href="index.php?view=home">Kezdőlap</a>';
+
+        if ($loggedIn) {
+            $leftLinks .= ' | <a href="index.php?view=subjects">Tantárgyak</a>';
+            $leftLinks .= ' | <a href="index.php?view=classes">Osztályok</a>';
+            $leftLinks .= ' | <a href="index.php?view=students">Tanulók</a>';
+            $leftLinks .= ' | <a href="index.php?view=marks">Osztályzatok</a>';
+            $leftLinks .= ' | <a href="index.php?view=lists">Listák</a>';
+        }
+
+        if ($privilege === 'admin' || $privilege === 'editor') {
+            $leftLinks .= ' | <a href="index.php?view=maintenance">Karbantartás</a>';
+        }
+
+        if ($privilege === 'admin') {
+            $leftLinks .= ' | <a href="index.php?view=users">Felhasználók</a>';
+        }
+
+        if ($loggedIn) {
             $name      = htmlspecialchars($_SESSION['user_name'],      ENT_QUOTES, 'UTF-8');
-            $privilege = htmlspecialchars($_SESSION['user_privilege'], ENT_QUOTES, 'UTF-8');
+            $priv      = htmlspecialchars($_SESSION['user_privilege'], ENT_QUOTES, 'UTF-8');
             $rightLinks = <<<HTML
-                <a href="index.php?view=profile">{$name} ({$privilege})</a> |
+                <a href="index.php?view=profile">{$name} ({$priv})</a> |
                 <a href="index.php?view=logout">Kilépés</a>
             HTML;
         } else {
@@ -67,4 +78,3 @@ class LayoutView
         HTML;
     }
 }
-

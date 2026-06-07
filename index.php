@@ -12,6 +12,7 @@ require_once "views/ListsView.php";
 require_once "views/RegisterView.php";
 require_once "views/LoginView.php";
 require_once "views/ProfileView.php";
+require_once "views/UserView.php";
 require_once "models/SubjectModel.php";
 require_once "models/StudentModel.php";
 require_once "models/ClassModel.php";
@@ -25,6 +26,8 @@ require_once "controllers/MarkController.php";
 require_once "controllers/MaintenanceController.php";
 require_once "controllers/ListsController.php";
 require_once "controllers/RegisterController.php";
+require_once "controllers/UserController.php";
+require_once "helpers/Auth.php";
 require_once "controllers/Router.php";
 
 $pdo = new PDO(

@@ -4,11 +4,12 @@ require_once "models/ClassModel.php";
 require_once "models/StudentModel.php";
 require_once "models/SubjectModel.php";
 require_once "views/MarkView.php";
+require_once "helpers/Auth.php";
 
 class MarkController
 {
-    private MarkModel   $model;
-    private ClassModel  $classModel;
+    private MarkModel    $model;
+    private ClassModel   $classModel;
     private StudentModel $studentModel;
     private SubjectModel $subjectModel;
     private PDO $pdo;
@@ -24,15 +25,14 @@ class MarkController
 
     public function handleRequest(string $view)
     {
-        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            Auth::requireEdit();
 
             if (isset($_POST['add-mark'])) {
                 $this->model->create(
                     $_POST['subject_id'], $_POST['mark'],
                     $_POST['student_id'], $_POST['date']
                 );
-                
                 $sid = $_POST['student_id'];
                 $cid = $_POST['class_id'] ?? '';
                 $yr  = $_POST['year']     ?? '';
@@ -53,8 +53,8 @@ class MarkController
             }
         }
 
-        
         if (isset($_GET['delete'])) {
+            Auth::requireEdit();
             $this->model->delete($_GET['delete']);
             $sid = $_GET['student_id'] ?? '';
             $cid = $_GET['class_id']   ?? '';
@@ -63,8 +63,8 @@ class MarkController
             exit;
         }
 
-        $years      = $this->classModel->getYears();
-        $subjects   = $this->subjectModel->getAll();
+        $years    = $this->classModel->getYears();
+        $subjects = $this->subjectModel->getAll();
 
         $selectedYear      = $_GET['year']       ?? null;
         $selectedClassId   = $_GET['class_id']   ?? null;

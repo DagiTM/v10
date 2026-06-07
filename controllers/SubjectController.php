@@ -1,6 +1,7 @@
 <?php
 require_once "models/SubjectModel.php";
 require_once "views/SubjectView.php";
+require_once "helpers/Auth.php";
 
 class SubjectController
 {
@@ -13,8 +14,8 @@ class SubjectController
 
     public function handleRequest(string $view)
     {
-        
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            Auth::requireEdit();
 
             if (isset($_POST['add-subject'])) {
                 $this->model->create($_POST['name']);
@@ -29,14 +30,13 @@ class SubjectController
             }
         }
 
-        
         if (isset($_GET['delete'])) {
+            Auth::requireEdit();
             $this->model->delete($_GET['delete']);
             header("Location: index.php?view=subjects");
             exit;
         }
 
-        
         switch ($view) {
 
             case 'subjects':

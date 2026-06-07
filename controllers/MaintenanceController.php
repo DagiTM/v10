@@ -9,6 +9,7 @@ require_once "views/SubjectView.php";
 require_once "views/ClassView.php";
 require_once "views/StudentView.php";
 require_once "views/MarkView.php";
+require_once "helpers/Auth.php";
 
 class MaintenanceController
 {
@@ -22,6 +23,7 @@ class MaintenanceController
     public function handleRequest(string $view): void
     {
         if (isset($_POST['generate-data'])) {
+            Auth::requireAdmin();
             $install = new Install($this->pdo);
             $log = $install->generate();
             MaintenanceView::generateResult($log);
